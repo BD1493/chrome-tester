@@ -365,6 +365,81 @@
       color: #93c5fd;
     }
 
+    /* Command & Shortcut Guide Blocks */
+    .cmd-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cmd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .cmd-card-header {
+      background: var(--surface-2);
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cmd-card-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cmd-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cmd-item-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cmd-snippet {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      color: #93c5fd;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      line-height: 1.45;
+    }
+
+    .manual-list {
+      margin-left: 20px;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .manual-list li + li {
+      margin-top: 6px;
+    }
+
     .tabs {
       display: flex;
       gap: 8px;
@@ -423,6 +498,7 @@
       font-size: 0.8rem;
       cursor: pointer;
       transition: border-color 0.2s;
+      flex-shrink: 0;
     }
 
     .mini-btn:hover {
@@ -509,6 +585,7 @@
       <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="#structure">Setup &amp; Structure</a>
+        <a href="#commands">CLI &amp; Shortcuts</a>
         <a href="#inspector">Source &amp; README</a>
         <a href="#disclaimer">Disclaimer</a>
       </nav>
@@ -595,7 +672,7 @@ Runtime Temp Directory (Auto-cleaned):
 
         <div class="panel">
           <div class="panel-header">
-            <span>How to Use</span>
+            <span>How to Use the GUI</span>
             <span>4 Simple Steps</span>
           </div>
           <div class="steps">
@@ -626,6 +703,123 @@ Runtime Temp Directory (Auto-cleaned):
                 <h4>Clean Up in One Click</h4>
                 <p>Close the window for automatic folder cleanup, or press <strong>ONE-CLICK WIPE</strong> to close active test browsers, delete temp profiles, and remove test shortcuts.</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands">
+      <h2 class="section-title">Manual Commands, Shortcuts &amp; Cleanup Guide</h2>
+      <p class="section-desc">Prefer running commands directly without the GUI? Copy any PowerShell snippet, shortcut target string, or manual cleanup command below.</p>
+
+      <div class="cmd-grid">
+        <!-- 1. PowerShell Commands -->
+        <div class="cmd-card">
+          <div class="cmd-card-header">
+            <div class="cmd-card-title">
+              <span class="card-tag tag-blue" style="margin-bottom:0;">PowerShell</span>
+              <span>1. Direct PowerShell Launch Commands</span>
+            </div>
+          </div>
+          <div class="cmd-body">
+            <div>
+              <div class="cmd-item-label">
+                <span>A. Clean Isolated Session (Chrome — Incognito + No Extensions)</span>
+                <button class="mini-btn" onclick="copyTextById('cmd-ps-clean')">Copy</button>
+              </div>
+              <pre class="cmd-snippet" id="cmd-ps-clean">$tempProfile = "$env:TEMP\BrowserTestEnv\ChromeClean"
+&amp; "C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="$tempProfile" --incognito --disable-extensions --no-first-run</pre>
+            </div>
+
+            <div>
+              <div class="cmd-item-label">
+                <span>B. Extension &amp; Platform Conflict Mode (Spoofed CrOS User-Agent + Disabled GPU + Verbose Logs)</span>
+                <button class="mini-btn" onclick="copyTextById('cmd-ps-conflict')">Copy</button>
+              </div>
+              <pre class="cmd-snippet" id="cmd-ps-conflict">$tempProfile = "$env:TEMP\BrowserTestEnv\ChromeConflict"
+&amp; "C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="$tempProfile" --incognito --disable-gpu --enable-logging --v=1 --no-first-run --user-agent="Mozilla/5.0 (X11; CrOS aarch64 145.0.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"</pre>
+            </div>
+
+            <div>
+              <div class="cmd-item-label">
+                <span>C. Microsoft Edge / Bing Isolated InPrivate Session</span>
+                <button class="mini-btn" onclick="copyTextById('cmd-ps-edge')">Copy</button>
+              </div>
+              <pre class="cmd-snippet" id="cmd-ps-edge">$tempProfile = "$env:TEMP\BrowserTestEnv\EdgeBingTest"
+&amp; "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --user-data-dir="$tempProfile" --inprivate --disable-extensions --no-first-run "https://www.bing.com"</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. How to Create Desktop Shortcuts Manually -->
+        <div class="cmd-card">
+          <div class="cmd-card-header">
+            <div class="cmd-card-title">
+              <span class="card-tag tag-amber" style="margin-bottom:0;">Shortcuts</span>
+              <span>2. How to Create Custom Desktop Shortcuts Manually</span>
+            </div>
+          </div>
+          <div class="cmd-body">
+            <ol class="manual-list">
+              <li><strong>Duplicate your existing browser icon:</strong> Click the <strong>Google Chrome</strong> (or <strong>Microsoft Edge</strong>) icon on your Desktop, press <code>Ctrl + C</code>, then <code>Ctrl + V</code>, and rename the copy (e.g., <code>Chrome Test</code>).</li>
+              <li><strong>Open Properties:</strong> Right-click the new shortcut and select <strong>Properties</strong> -&gt; <strong>Shortcut</strong> tab.</li>
+              <li><strong>Replace the Target field:</strong> Clear the <strong>Target</strong> box and paste one of the exact strings below. <strong>Leave the "Start in" box unchanged</strong> (<code>"C:\Program Files\Google\Chrome\Application"</code>).</li>
+              <li>Click <strong>Apply</strong> -&gt; <strong>OK</strong>.</li>
+            </ol>
+
+            <div>
+              <div class="cmd-item-label">
+                <span>Shortcut Target A: Clean Isolated Incognito (No Extensions)</span>
+                <button class="mini-btn" onclick="copyTextById('cmd-sc-clean')">Copy Target</button>
+              </div>
+              <pre class="cmd-snippet" id="cmd-sc-clean">"C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="%TEMP%\BrowserTestEnv\ShortcutClean" --incognito --disable-extensions --no-first-run</pre>
+            </div>
+
+            <div>
+              <div class="cmd-item-label">
+                <span>Shortcut Target B: Extension &amp; Platform Conflict Simulation (CrOS User-Agent)</span>
+                <button class="mini-btn" onclick="copyTextById('cmd-sc-conflict')">Copy Target</button>
+              </div>
+              <pre class="cmd-snippet" id="cmd-sc-conflict">"C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="%TEMP%\BrowserTestEnv\ShortcutConflict" --incognito --disable-gpu --no-first-run --user-agent="Mozilla/5.0 (X11; CrOS aarch64 145.0.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Delete & Wipe Commands + Manual Deletion -->
+        <div class="cmd-card">
+          <div class="cmd-card-header">
+            <div class="cmd-card-title">
+              <span class="card-tag tag-red" style="margin-bottom:0;">Cleanup</span>
+              <span>3. Commands &amp; Manual Steps to Delete Everything</span>
+            </div>
+          </div>
+          <div class="cmd-body">
+            <div>
+              <div class="cmd-item-label">
+                <span>Option A: PowerShell One-Line Wipe (Closes Test Browsers &amp; Deletes All Temp Profiles)</span>
+                <button class="mini-btn" onclick="copyTextById('cmd-wipe-ps')">Copy</button>
+              </div>
+              <pre class="cmd-snippet" id="cmd-wipe-ps">Get-CimInstance Win32_Process -Filter "Name = 'chrome.exe' OR Name = 'msedge.exe'" | Where-Object { $_.CommandLine -like "*BrowserTestEnv*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Remove-Item -Path "$env:TEMP\BrowserTestEnv" -Recurse -Force -ErrorAction SilentlyContinue</pre>
+            </div>
+
+            <div>
+              <div class="cmd-item-label">
+                <span>Option B: Command Prompt (`cmd.exe`) Force-Close &amp; Delete</span>
+                <button class="mini-btn" onclick="copyTextById('cmd-wipe-cmd')">Copy</button>
+              </div>
+              <pre class="cmd-snippet" id="cmd-wipe-cmd">taskkill /F /IM chrome.exe /T &amp; rmdir /S /Q "%TEMP%\BrowserTestEnv"</pre>
+            </div>
+
+            <div>
+              <div class="cmd-item-label">
+                <span>Option C: How to Delete Manually via File Explorer (No Terminal Required)</span>
+              </div>
+              <ol class="manual-list">
+                <li><strong>Close the test browser window:</strong> Click the <code>X</code> button or open the browser's three-dot menu and click <strong>Exit</strong>.</li>
+                <li><strong>Delete the Desktop shortcut:</strong> Right-click your custom <code>Chrome Test</code> shortcut on the Desktop and click <strong>Delete</strong> (this does not affect your normal Chrome installation).</li>
+                <li><strong>Delete the temporary folder:</strong> Press <code>Win + R</code> on your keyboard, type <code>%TEMP%</code>, press <strong>Enter</strong>, find the <code>BrowserTestEnv</code> (or <code>chrome-test</code>) folder, and delete it.</li>
+              </ol>
             </div>
           </div>
         </div>
@@ -1256,6 +1450,25 @@ Runtime Temp Directory (Auto-cleaned):
       }, 2600);
     }
 
+    function copyRawText(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(successMsg || "Copied to clipboard!");
+    }
+
+    function copyTextById(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        copyRawText(el.textContent, "Command copied to clipboard!");
+      }
+    }
+
     function triggerDownload(fileObj) {
       const blob = new Blob([fileObj.content], { type: fileObj.mime });
       const url = URL.createObjectURL(blob);
@@ -1286,16 +1499,7 @@ Runtime Temp Directory (Auto-cleaned):
     }
 
     function copyCurrentFile() {
-      const text = FILES[currentTabKey].content;
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("Copied " + FILES[currentTabKey].filename + " to clipboard!");
+      copyRawText(FILES[currentTabKey].content, "Copied " + FILES[currentTabKey].filename + " to clipboard!");
     }
 
     switchTab("ps1", document.querySelector(".tab-btn"));
